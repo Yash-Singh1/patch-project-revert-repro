@@ -1,0 +1,12 @@
+diff --git a/ios/patchprojectmonoreporeprolatest/AppDelegate.swift b/ios/patchprojectmonoreporeprolatest/AppDelegate.swift
+index 9670a1f..7d1d0db 100644
+--- a/ios/patchprojectmonoreporeprolatest/AppDelegate.swift
++++ b/ios/patchprojectmonoreporeprolatest/AppDelegate.swift
+@@ -53,6 +53,7 @@ class AppDelegate: ExpoAppDelegate {
+ 
+ class ReactNativeDelegate: ExpoReactNativeFactoryDelegate {
+   // Extension point for config-plugins
++  // PatchProjectIdempotencyRepro: expected-from-cng-patch
+ 
+   override func sourceURL(for bridge: RCTBridge) -> URL? {
+     // needed to return the correct URL for expo-dev-client.

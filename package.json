@@ -1,0 +1,31 @@
+{
+  "name": "patch-project-monorepo-repro-latest",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.24.0",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~57.0.4",
+    "expo-status-bar": "~57.0.0",
+    "react": "19.2.3",
+    "react-native": "0.86.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "patch-project": "57.0.4",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "repro": "pnpm run repro:reset && pnpm run repro:prebuild:clean && pnpm run repro:check && pnpm run repro:prebuild:no-clean",
+    "repro:reset": "rm -rf ios",
+    "repro:generate": "pnpm exec patch-project --platform ios",
+    "repro:prebuild:clean": "pnpm exec expo prebuild --platform ios --no-install",
+    "repro:prebuild:no-clean": "pnpm exec expo prebuild --platform ios --no-install --no-clean",
+    "repro:check": "rg -n \"PatchProjectIdempotencyRepro|expected-from-cng-patch\" ios/patchprojectmonoreporeprolatest/AppDelegate.swift",
+    "repro:manual-apply": "git apply --verbose --ignore-whitespace cng-patches/*.patch"
+  },
+  "private": true
+}
